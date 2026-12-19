@@ -1,0 +1,11 @@
+name = "engstrom_stability"
+defaultTargets = ["EngstromStability", "AuditAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "EngstromStability"
+
+[[lean_lib]]
+name = "AuditAxioms"
