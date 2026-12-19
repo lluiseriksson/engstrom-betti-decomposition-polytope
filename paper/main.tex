@@ -52,50 +52,65 @@ and $I \subseteq S$ a nonzero homogeneous ideal generated in a single degree
 $r \ge 1$. For each $k \ge 1$, let $P_k$ denote the polytope of all nonnegative
 Boij-Soderberg pure-diagram decompositions of the graded Betti diagram
 $\beta(S/I^k)$, normalized so that the $(0,0)$ entry of each pure diagram
-equals $1$. Engstrom (2013; published 2015) conjectured that when $I$ is an
-equigenerated monomial ideal, for all sufficiently large $k$: (1) every
-decomposition of $\beta(S/I^k)$ uses a fixed finite collection of translated
-families of pure diagrams $\pi_1(k),\ldots,\pi_m(k)$, and (2) all polytopes
-$P_k$ share a single combinatorial type, with every vertex moving along a
-rational function trajectory $h_v(k) \in \QQ(k)^m$. Prior work by Mayes-Tang
-(2015; published 2019) proved stabilization for a single chain decomposition
-of $\beta(I^k)$ (yielding polynomial weights), leaving open the full polytope
-$P_k$ of all decompositions of $\beta(S/I^k)$ (where fixing $d_0 = 0$ produces
-nonconstant rational columns and rational vertex trajectories) and the
-eventual constancy of its combinatorial type.
+equals $1$. Engstrom (arXiv:1312.6981, 2013; proceedings volume 2015)
+conjectured that when $I$ is an equigenerated monomial ideal, for all
+sufficiently large $k$: (1) every decomposition of $\beta(S/I^k)$ uses a fixed
+finite collection of translated families of pure diagrams
+$\pi_1(k),\ldots,\pi_m(k)$, and (2) all polytopes $P_k$ share a single
+combinatorial type, with every vertex moving along a rational function
+trajectory $h_v(k) \in \QQ(k)^m$. Prior work by Mayes-Tang (arXiv:1509.08544,
+2015; published 2019) established stabilization for the greedy chain
+decomposition and for prescribed maximal-chain decompositions of $\beta(I^k)$
+(with polynomial weights), leaving open the full polytope $P_k$ of all
+nonnegative decompositions of $\beta(S/I^k)$ and the eventual constancy of its
+face lattice.
 
-We prove Engstrom's conjecture affirmatively and unconditionally in full
-generality, for every nonzero homogeneous ideal $I \subseteq S$ equigenerated
-in degree $r \ge 1$ over any field $K$ (not only monomial ideals). The
-analytical proof combines: (a) a self-contained Rees-Koszul-Hilbert proof of
+We prove Engstrom's conjecture affirmatively and unconditionally for every
+nonzero proper homogeneous ideal $I \subseteq S$ equigenerated in degree
+$r \ge 1$ over any field $K$ (including non-monomial ideals). The proof is an
+elementary, self-contained combination of: (a) a Rees-Koszul-Hilbert proof of
 eventual support rigidity and polynomiality of $\beta_{i,rk+s}(S/I^k)$;
 (b) a Lagrange divided-difference proof that every pure diagram with positive
 weight has length at least $\htI(I)$; (c) an ordered-field Cramer extraction
 showing that the active basis set, degeneracy classes, vertex distinctness,
-and minimal spanning family of pure diagrams stabilize simultaneously past an
-explicit threshold; and (d) a coordinate-hyperplane face-lattice
+and minimal spanning family of pure diagrams stabilize simultaneously past a
+finite threshold; and (d) a coordinate-hyperplane face-lattice
 characterization showing that the entire face lattice of $P_k$ is constant for
-all $k > k_0$. We also prove that every vertex trajectory converges in the
-standard simplex to a rational limit point as $k \to \infty$.
+all $k > k_0$. We also note a positive diagonal scaling that turns the moving
+pure-diagram matrix into a constant rational matrix $C$, and we prove that
+every vertex trajectory converges in the standard simplex to a rational point
+as $k \to \infty$.
 
-As concrete applications (combining analytical identities with exact
-computational verification), we analyze the edge ideals of the paths
-$P_5$, $P_6$, and $P_7$ using the Engstrom-Noren Betti formula. For $P_6$
-(Engstrom's own illustrative example), we derive exact closed-form vertex
-trajectories for all $k \ge 4$, verify degeneracy of $v_1(k)$ across three
-feasible bases, compute the limit triangle, and identify three typographical
-errors in the formulas printed in Engstrom (2013). For $P_7$, exact rational
-arithmetic reveals seven distinct combinatorial regimes across
-$k = 5, 6, 8, 11, 29, 30, 31$ (with vertex counts $37, 36, 36, 30, 28, 24, 24$)
-before agreeing identically through $k = 5000$. Formal machine verification in
-pure-\texttt{Init} Lean~4.36.0 (24 declarations, axioms within
+As concrete applications, we analyze the edge ideals of the paths $P_5$, $P_6$,
+and $P_7$ via the Engstrom-Noren Betti formula, using a common exact positive
+diagonal change of variables $z_{\ell h}$. For $P_5$ ($k \ge 3$) and $P_6$
+($k \ge 4$), direct algebraic elimination proves rank, nullity, degeneracy,
+vertex completeness, and exact thresholds analytically for all powers. For
+$P_6$ (the example printed in arXiv:1312.6981), we distinguish the threshold
+for the abstract triangle ($k \ge 3$, $k_0 = 2$) from the threshold for the
+eight-diagram active family ($k \ge 4$, $k_0 = 3$), compute the limit
+triangle, and record three typographical discrepancies against the formulas
+printed in arXiv:1312.6981. For $P_7$, an explicit five-variable elimination
+explains all seven labeled zero-mask regimes observed over
+$k \in \{5,\ldots,35\} \cup \{50, 100, 1000, 5000\}$ and proves that they
+yield six distinct abstract combinatorial types (facet counts $11, 11, 11, 10, 10, 9$),
+with the transition from $k = 30$ to $k = 31$ altering only a redundant
+labeled coordinate zero mask ($q_{53} \ge 0$) while preserving the abstract
+face lattice for all $k \ge 30$.
+
+Supporting computational verification consists of: exact rational/symbolic
+scripts using \texttt{Fraction} and SymPy (with a syntactic AST check for
+floating-point hygiene), a $50$-digit \texttt{mpmath} numerical cross-check
+(not a proof of exactness), and a pure-\texttt{Init} Lean~4.36.0 module
+($24$ declarations, axioms within
 $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$)
-covers the eventual sign stabilization of integer polynomials and rational
+verifying eventual sign stabilization of integer polynomials and rational
 functions, zero-set poset stabilization, the scalar objective-equality step of
-the face perturbation argument, the positivity forcing lemma for the
-codimension bound, and the all-$k$ algebraic equations and errata for $P_5$
-and $P_6$; it does not formalize the Rees-Koszul-Hilbert theorem, full linear
-programming convexity over $\RR^m$, or the finite $P_7$ census.
+the perturbation lemma, the positivity forcing step of the codimension bound,
+and the all-$k$ polynomial identities for $P_5$ and $P_6$ plus three arithmetic
+inequalities at $k = 4$. The Lean module does not formalize the
+Rees-Koszul-Hilbert theorem, full linear-programming convexity over $\RR^m$,
+or the $P_7$ census.
 \end{abstract}
 
 \section{Introduction}
@@ -159,35 +174,42 @@ Then there exists an integer $k_0 \ge 1$ such that for all $k > k_0$:
 \end{enumerate}
 \end{theorem}
 
-\paragraph{Relation to prior work.}
+\paragraph{Relation to prior work and scope of contribution.}
 Mayes-Tang \cite{MT15} (published 2019) proved stabilization of the
 \emph{single} decomposition produced by the greedy Boij-Soderberg chain
-algorithm, and of arbitrary maximal-chain decompositions inside a fixed degree
-window, for the ideal Betti table $\beta(I^k)$ (not $\beta(S/I^k)$). Because
-all syzygy degrees of $I^k$ translate uniformly by $+rk$, the pairwise degree
-differences $d_j - d_i$ remain constant in $\beta(I^k)$, so the normalized
-pure-diagram matrix is independent of $k$ and the resulting chain coefficients
-are \emph{polynomials} in $k$. By contrast, Engstrom's original conjecture
-\cite{Eng13} concerns the \emph{full polytope} $P_k$ of \emph{all}
-nonnegative pure-diagram decompositions (including non-chain decompositions) of
-the \emph{quotient} Betti table $\beta(S/I^k)$, where $d_0 = 0$ stays fixed
-while $d_i(k) = rk + s_i$ translates linearly for $i \ge 1$. Consequently, the
-defining matrix $A(k)$ has genuinely $k$-dependent rational entries, its basic
-feasible solutions are rational functions $h_v(k) \in \QQ(k)^m$ rather than
-polynomials, and the face lattice of $P_k$ can undergo multiple combinatorial
-transitions before stabilizing (as we demonstrate explicitly for $P_7$ in
-Section~\ref{sec:examples}).
+algorithm, and of prescribed maximal-chain decompositions inside a fixed degree
+window, for the ideal Betti diagram $\beta(I^k)$ (yielding polynomial weights).
+By contrast, Engstrom's conjecture \cite{Eng13} concerns the \emph{full
+polytope} $P_k$ of \emph{all} nonnegative pure-diagram decompositions
+(including non-chain decompositions) of the \emph{quotient} Betti diagram
+$\beta(S/I^k)$, together with eventual constancy of its face lattice and
+rationality of its vertex trajectories. Because $d_0 = 0$ stays fixed while
+$d_i(k) = rk + s_i$ translates linearly for $i \ge 1$, the normalized
+pure-diagram columns depend rationally on $k$ and the vertices lie in
+$\QQ(k)^m$. Conceptually, once eventual support rigidity and Betti
+polynomiality are in place, the stabilization of the full polytope follows
+from elementary parametric linear algebra over $\QQ(k)$ (and, as noted in
+Remark~\ref{rem:const-matrix}, a positive diagonal scaling even reduces the
+coefficient matrix to a constant rational matrix $C$). Our contribution is a
+complete, self-contained proof of Engstrom's full polytope statement,
+analytical elimination proofs for $P_5$ and $P_6$ (with three discrepancies in
+arXiv:1312.6981 corrected), and an exact five-variable analysis of $P_7$.
+We do not claim an exhaustive survey of all subsequent papers in
+Boij-Soderberg theory beyond \cite{MT15}.
 
 \paragraph{Verification discipline.}
 All results in Sections~\ref{sec:prelim} through \ref{sec:mainproof} are proved
-purely analytically. Section~\ref{sec:examples} combines analytical closed-form
-verifications for $P_5$ and $P_6$ (independently checked symbolically by
-\texttt{scripts/verify\_zero\_float.py} and in Lean~4.36.0) with an exact
-rational finite-range computation for $P_7$ ($5 \le k \le 35$, plus
-$k \in \{50, 100, 1000, 5000\}$). A 50-digit \texttt{mpmath} script
+purely analytically. In Section~\ref{sec:examples}, the proofs for $P_5$ and
+$P_6$ are completed analytically for all powers via exact elimination in
+positive-scaled coordinates $z_{\ell h}$, and the $P_7$ structure is reduced
+analytically to an explicit five-variable polytope (with facet histograms and
+transitions across $k \in \{5,\ldots,35\} \cup \{50, 100, 1000, 5000\}$
+confirmed by exact \texttt{Fraction} arithmetic in
+\texttt{scripts/verify\_zero\_float.py}). A $50$-digit \texttt{mpmath} script
 (\texttt{scripts/hp\_check.py}) provides an independent high-precision
-numerical cross-check only; it does not establish exactness. Appendix~\ref{app:verification}
-lists the exact scope and axiom output of every formal declaration.
+numerical cross-check only and does not establish exactness.
+Appendix~\ref{app:verification} lists all $24$ Lean~4.36.0 declarations, their
+concise encoded statements, and their kernel axiom footprints.
 
 \section{Preliminaries and Pure-Diagram Normalization}\label{sec:prelim}
 
@@ -197,44 +219,48 @@ $\beta_{i,j}(M) = \dim_K \Tor_i^S(M, K)_j$, and the Betti diagram $\beta(M)$ is
 the finite array indexed by pairs $(i, j)$ with $\beta_{i,j}(M) \neq 0$.
 
 \begin{definition}[Normalized pure diagram]
-For a strictly increasing sequence of integers $\mathbf{d} = (d_0, d_1, \ldots, d_\ell)$
-with $d_0 = 0 < d_1 < \cdots < d_\ell$ and $\ell \ge 1$, the
-\emph{normalized pure diagram} $\pi_{\mathbf{d}}$ has nonzero entries only at
-the positions $(i, d_i)$ for $0 \le i \le \ell$, given by
+For a strictly increasing sequence of integers
+$\mathbf{d} = (d_0, d_1, \ldots, d_\ell)$ with $d_0 = 0 < d_1 < \cdots < d_\ell$
+and $\ell \ge 1$, the \emph{normalized pure diagram} $\pi_{\mathbf{d}}$ has
+nonzero entries only at the positions $(i, d_i)$ for $0 \le i \le \ell$, given
+by
 \begin{equation}\label{eq:pure-entry}
   \pi_{\mathbf{d}}(i, d_i)
   = \frac{\prod_{a=1}^\ell d_a}{\prod_{\substack{0 \le a \le \ell \\ a \neq i}} |d_a - d_i|}.
 \end{equation}
-In particular, $\pi_{\mathbf{d}}(0,0) = 1$, and every entry
+In particular, $\pi_{\mathbf{d}}(0,0) = 1$, and every on-support entry
 $\pi_{\mathbf{d}}(i, d_i)$ is a strictly positive rational number.
 \end{definition}
 
-When $d_i(k) = rk + s_i$ for $1 \le i \le \ell$ with $0 \le s_1 < \cdots < s_\ell$
-and $r, k \ge 1$, the differences $|d_a(k) - d_i(k)|$ equal $|s_a - s_i|$ for
-$a, i \ge 1$ and equal $rk + s_i$ when $a = 0$ (or $rk + s_a$ when $i = 0$).
-Thus $\pi_{\mathbf{d}(k)}(0,0) = 1$ and, for every $1 \le i \le \ell$,
+When $d_i(k) = rk + s_i$ for $1 \le i \le \ell$ with
+$0 \le s_1 < \cdots < s_\ell$ and $r, k \ge 1$, the differences
+$|d_a(k) - d_i(k)|$ equal $|s_a - s_i|$ for $a, i \ge 1$ and equal $rk + s_i$
+when $a = 0$ (or $rk + s_a$ when $i = 0$). Canceling the common factor
+$d_i(k) = rk + s_i$ yields $\pi_{\mathbf{d}(k)}(0,0) = 1$ and, for every
+$1 \le i \le \ell$,
 \begin{equation}\label{eq:pure-rational}
   \pi_{\mathbf{d}(k)}(i, rk + s_i)
   = \frac{\prod_{\substack{1 \le a \le \ell \\ a \neq i}} (rk + s_a)}
          {\prod_{\substack{1 \le a \le \ell \\ a \neq i}} |s_a - s_i|}
-  \in \QQ(k).
+  \in \QQ[k].
 \end{equation}
-Notice that the denominator of \eqref{eq:pure-rational} is a positive constant
-independent of $k$, so every entry of $\pi_{\mathbf{d}(k)}$ is in fact a
-\emph{polynomial} in $k$ with positive rational leading coefficient of degree
-$\ell - 1$. (Notice that the common factor $d_i(k) = rk + s_i$ cancels between
-numerator and denominator in \eqref{eq:pure-entry}!)
+Thus every positive-column nonzero entry ($i \ge 1$) of $\pi_{\mathbf{d}(k)}$
+is a polynomial in $k$ of degree precisely $\ell - 1$ with strictly positive
+rational leading coefficient (while the $(0,0)$ entry equals $1$ and all
+off-support entries equal $0$).
 
-\begin{remark}[Scope of allowed pure diagrams]
+\begin{remark}[Starting-column convention]
 As in Engstrom \cite{Eng13} (where the top-left corner $(0,0)$ is normalized to
 $1$) and standard Boij-Soderberg theory for cyclic graded modules $S/I^k$, every
-pure diagram appearing in a decomposition of $\beta(S/I^k)$ has $d_0$ in column
-$0$. Since $\beta_{0,0}(S/I^k) = 1$ and $\beta_{0,j}(S/I^k) = 0$ for all
-$j \neq 0$, any pure diagram contributing with positive weight must satisfy
-$d_0 = 0$. The same proof applies verbatim if one enlarges the ambient family
-to allow arbitrary starting columns $i_0 \ge 0$ within the eventual support of
-$\beta(S/I^k)$, because there remain only finitely many translated degree
-sequences inside that support.
+pure diagram appearing in a decomposition of $\beta(S/I^k)$ starts in
+homological column $0$. Since $\beta_{0,0}(S/I^k) = 1$ and
+$\beta_{0,j}(S/I^k) = 0$ for all $j \neq 0$, any pure diagram with positive
+weight must satisfy $d_0 = 0$. Allowing pure diagrams that start in positive
+homological columns (normalized at their first nonzero entry) breaks the
+codimension lower bound and simplex boundedness: for $S = K[x,y]$ and
+$I = (x,y)$, the Betti entries $(1, k+1, k)$ at degrees $(0, k, k+1)$ would
+admit the length-$1$ decomposition $(1, k+1, k) = (1, 1, 0) + k(0, 1, 1)$,
+even though $\htI(I) = 2$, and the second weight diverges as $k \to \infty$.
 \end{remark}
 
 \section{Support Rigidity, Polynomiality, and Codimension Bound}\label{sec:support}
@@ -242,9 +268,10 @@ sequences inside that support.
 \begin{lemma}[Eventual support rigidity and polynomiality]\label{lem:support}
 Let $I \subseteq S = K[x_1,\ldots,x_n]$ be a nonzero homogeneous ideal generated
 in a single degree $r \ge 1$. Then there exist an integer $k_1 \ge 1$, an
-integer $p$ with $\htI(I) \le p \le n$, finite sets $S'_i \subseteq \ZZ_{\ge 0}$
-for $0 \le i \le p$ (with $S'_0 = \{0\}$ and $\min(S'_i) \ge i - 1$ for
-$i \ge 1$), and nonzero polynomials $q_{i,s} \in \QQ[k]$ for
+integer $p$ with $\htI(I) \le p \le n$, nonempty finite sets
+$S'_i \subseteq \ZZ_{\ge 0}$ for $0 \le i \le p$ (with $S'_0 = \{0\}$ and
+$\min(S'_i) \ge i - 1$ for $i \ge 1$), and nonzero polynomials
+$q_{i,s} \in \QQ[k]$ for
 $(i, s) \in \mathcal{S}' := \{(i, s) : 0 \le i \le p,\, s \in S'_i\}$
 (with $q_{0,0} = 1$) such that for all $k > k_1$:
 \begin{enumerate}
@@ -262,10 +289,10 @@ algebra $\mathcal{R}(I) = \bigoplus_{k \ge 0} I^k t^k \subseteq S[t]$, bigraded
 by $\deg(x_\ell) = (1, 0)$ and $\deg(f_\alpha t) = (r, 1)$. Since
 $\mathcal{R}(I)$ is a finitely generated $K$-algebra, it is Noetherian.
 
-Let $K_\bullet(\mathbf{x}; S)$ be the Koszul complex on $x_1,\ldots,x_n$, which
-is a bounded free resolution of $K = S/\mm$ over $S$ with generators in
-bidegree $(1, 0)$. Tensoring over $S$ with $\mathcal{R}(I)$ yields a bounded
-complex $K_\bullet(\mathbf{x}; \mathcal{R}(I))$ of finitely generated bigraded
+Let $K_\bullet(\mathbf{x}; S)$ be the Koszul complex on $x_1,\ldots,x_n$, a
+bounded free resolution of $K = S/\mm$ over $S$ with generators in bidegree
+$(1, 0)$. Tensoring over $S$ with $\mathcal{R}(I)$ yields a bounded complex
+$K_\bullet(\mathbf{x}; \mathcal{R}(I))$ of finitely generated bigraded
 $\mathcal{R}(I)$-modules with bidegree-$(0,0)$ differentials. Since
 $\mathcal{R}(I)$ is Noetherian, each homology module
 \[
@@ -282,47 +309,53 @@ Regrade by $\deg'(a, k) := (a - rk, k)$. Since $I$ is equigenerated in degree
 $r$, the $K$-algebra $\mathcal{F}(I)$ is generated by the images
 $\overline{f_\alpha t}$ of shifted bidegree $(0, 1)$, so $\mathcal{F}(I)$ is a
 standard graded quotient of $K[y_1,\ldots,y_q]$ ($\deg y_\alpha = 1$)
-concentrated entirely in first degree $s = 0$. Consequently, each $T_i$ splits
-as a direct sum of graded $\mathcal{F}(I)$-submodules
+concentrated in first degree $s = 0$. Consequently, each $T_i$ splits as a
+direct sum of graded $\mathcal{F}(I)$-submodules
 \[
   T_i = \bigoplus_{s \in \ZZ} T_{i,s},
   \qquad (T_{i,s})_k = \Tor_i^S(I^k, K)_{rk+s}.
 \]
 Because $T_i$ is finitely generated over $\mathcal{F}(I)$, only finitely many
 $T_{i,s}$ are nonzero, and each nonzero $T_{i,s}$ is a finitely generated graded
-$K[y_1,\ldots,y_q]$-module. Moreover, for every $k \ge 1$, the ideal $I^k$ is
-generated in degree $rk$, so every minimal $i$-th syzygy of $I^k$ has degree
-at least $rk + i$; hence $T_{i,s} = 0$ for all $s < i$.
+$K[y_1,\ldots,y_q]$-module. For every $k \ge 1$, the ideal $I^k$ is generated
+in degree $rk$, so every minimal $i$-th syzygy of $I^k$ has degree at least
+$rk + i$; hence $T_{i,s} = 0$ for all $s < i$.
 
 By the Hilbert-Serre theorem, for each $i \in \{0,\ldots,n\}$ and each $s$ with
-$T_{i,s} \neq 0$, there exists a polynomial $p_{i,s} \in \QQ[k]$ and a
-threshold $k_{i,s} \in \NN$ such that
+$T_{i,s} \neq 0$, there exist a polynomial $p_{i,s} \in \QQ[k]$ and a threshold
+$k_{i,s} \in \NN$ such that
 $\beta_{i, rk+s}(I^k) = \dim_K (T_{i,s})_k = p_{i,s}(k)$ for all $k > k_{i,s}$.
-(Note that if $p_{i,s} \equiv 0$, then $(T_{i,s})_k = 0$ for all $k > k_{i,s}$.)
+(If $p_{i,s} \equiv 0$, then $(T_{i,s})_k = 0$ for all $k > k_{i,s}$.)
 For $k \ge 1$, the short exact sequence $0 \to I^k \to S \to S/I^k \to 0$ gives
 $\beta_{0,0}(S/I^k) = 1$, $\beta_{0,j}(S/I^k) = 0$ for $j \neq 0$, and
-$\beta_{i,j}(S/I^k) = \beta_{i-1,j}(I^k)$ for all $i \ge 1$.
+$\beta_{i,j}(S/I^k) = \beta_{i-1,j}(I^k)$ for all $i \ge 1$. Moreover,
+$\beta_{n+1,j}(S/I^k) = 0$ by Hilbert's syzygy theorem (equivalently,
+$T_n = 0$ since $I^k \neq (0)$ in the domain $S$).
 
 Set $S'_0 := \{0\}$, and for $1 \le i \le n$ let
 $S'_i := \{s \in \ZZ_{\ge 0} : T_{i-1,s} \neq 0 \text{ and } p_{i-1,s} \not\equiv 0\}$
-and $q_{i,s} := p_{i-1,s}$. Since $I \neq (0)$, we have
-$\beta_{1,rk}(S/I^k) = \dim_K(I^k/\mm I^k) \ge 1$ for all $k \ge 1$, so
-$S'_1 \neq \emptyset$. Set $p := \max\{i : S'_i \neq \emptyset\} \ge 1$. Since
-each nonzero polynomial $q_{i,s}$ takes nonnegative integer values for all
-$k > k_{i-1,s}$, its leading coefficient is strictly positive, so there exists
-$k_1 \ge \max(\{1\} \cup \{k_{i-1,s}\})$ such that for all $k > k_1$:
+and $q_{i,s} := p_{i-1,s}$. Since $I \neq (0)$ and $r \ge 1$, we have
+$I^k \neq (0)$ and $\beta_{1,rk}(S/I^k) = \dim_K(I^k/\mm I^k) \ge 1$ for all
+$k \ge 1$, so $S'_1 \neq \emptyset$. Set $p := \max\{i : S'_i \neq \emptyset\} \ge 1$.
+Since each nonzero polynomial $q_{i,s}$ takes nonnegative integer values for
+all $k > k_{i-1,s}$, its leading coefficient is strictly positive, so there
+exists $k_1 \ge \max(\{1\} \cup \{k_{i-1,s}\})$ such that for all $k > k_1$:
 $q_{i,s}(k) > 0$ for all $(i, s) \in \mathcal{S}'$ with $i \ge 1$, and
-$\beta_{i-1, rk+s}(I^k) = 0$ for all $(i-1, s)$ with $p_{i-1,s} \equiv 0$.
-Finally, $\sqrt{I^k} = \sqrt{I}$ implies
-$\codim(S/I^k) = \htI(I^k) = \htI(I)$, and by the Auslander-Buchsbaum formula,
+$\beta_{i-1, rk+s}(I^k) = 0$ whenever $p_{i-1,s} \equiv 0$. For any $k > k_1$,
+a minimal free resolution of $S/I^k$ has no intermediate zero modules between
+homological degrees $0$ and $p = \pd_S(S/I^k)$, so $S'_i$ is nonempty for every
+$0 \le i \le p$. Finally, $\sqrt{I^k} = \sqrt{I}$ implies
+$\codim(S/I^k) = \htI(I^k) = \htI(I)$, and by the graded Auslander-Buchsbaum
+formula,
 $\pd_S(S/I^k) = n - \operatorname{depth}(S/I^k) \ge n - \dim(S/I^k) = \htI(I^k) = \htI(I)$,
 so $\htI(I) \le p \le n$.
 \end{proof}
 
 \begin{lemma}[Lagrange divided-difference identity and codimension lower bound]\label{lem:codim}
-Let $0 = d_0 < d_1 < \cdots < d_\ell$ be integers with $\ell \ge 1$. For each
-integer $u \ge 0$, define the $u$-th alternating moment of a Betti diagram
-$\beta$ by $e_u(\beta) := \sum_{i,j} (-1)^i j^u \beta_{i,j}$. Then:
+Let $0 = d_0 < d_1 < \cdots < d_\ell$ be integers with $\ell \ge 1$. Adopting
+the convention $0^0 = 1$, for each integer $u \ge 0$ define the $u$-th
+alternating moment of a Betti diagram $\beta$ by
+$e_u(\beta) := \sum_{i,j} (-1)^i j^u \beta_{i,j}$. Then:
 \begin{equation}\label{eq:lagrange}
   e_u(\pi_{\mathbf{d}}) =
   \begin{cases}
@@ -364,12 +397,13 @@ Hilbert series of $S/I^k$ takes the form $H_{S/I^k}(t) = N(t)/(1-t)^n$, where
 $N(t) = \sum_{i,j} (-1)^i \beta_{i,j}(S/I^k) t^j \in \ZZ[t]$. Since
 $\dim(S/I^k) = n - c$, the factor $(1-t)^c$ divides $N(t)$ in $\ZZ[t]$.
 Applying the differential operator $(t \frac{d}{dt})^u$ and evaluating at
-$t = 1$ gives $e_u(\beta(S/I^k)) = 0$ for all $0 \le u < c$. Now suppose for
-contradiction that some pure diagram in the decomposition has $w_{\mathbf{d}} > 0$
-and length less than $c$, and let $\ell_0 < c$ be the minimum such length.
-Applying $(-1)^{\ell_0} e_{\ell_0}$ to both sides of
-$\beta(S/I^k) = \sum_{\mathbf{d}} w_{\mathbf{d}} \pi_{\mathbf{d}}$ and using
-\eqref{eq:lagrange} yields
+$t = 1$ gives $e_u(\beta(S/I^k)) = 0$ for all $0 \le u < c$. (Note that
+$e_0(\beta(S/I^k)) = 0$ also immediately excludes any length-$0$ diagram if
+such were permitted.) Suppose for contradiction that some pure diagram in the
+decomposition has $w_{\mathbf{d}} > 0$ and length less than $c$, and let
+$\ell_0 < c$ be the minimum such length. Applying $(-1)^{\ell_0} e_{\ell_0}$
+to $\beta(S/I^k) = \sum_{\mathbf{d}} w_{\mathbf{d}} \pi_{\mathbf{d}}$ and
+using \eqref{eq:lagrange} yields
 \[
   0 = (-1)^{\ell_0} e_{\ell_0}\bigl(\beta(S/I^k)\bigr)
     = \sum_{\ell(\mathbf{d}) = \ell_0} w_{\mathbf{d}} \prod_{a=1}^{\ell_0} d_a > 0,
@@ -377,13 +411,6 @@ $\beta(S/I^k) = \sum_{\mathbf{d}} w_{\mathbf{d}} \pi_{\mathbf{d}}$ and using
 since every $w_{\mathbf{d}} \ge 0$, at least one $w_{\mathbf{d}} > 0$, and
 every $d_a > 0$. This contradiction proves $\ell(\mathbf{d}) \ge c = \htI(I)$.
 \end{proof}
-
-\begin{remark}
-The scalar implication of the final step in Lemma~\ref{lem:codim} (a zero
-dot product of nonnegative weights with strictly positive coefficients forces
-every weight to vanish) is formalized in Lean as
-\texttt{codim\_forces\_zero\_weights}.
-\end{remark}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:mainproof}
 
@@ -398,57 +425,63 @@ strictly positive, or strictly negative uniformly for all $k > k_{\mathcal{F}}$.
 \end{lemma}
 
 \begin{proof}
-Write $f(k) = c_d k^d + \sum_{t=0}^{d-1} c_t k^t$ with $c_d \neq 0$. Clearing
-denominators over $\ZZ$, assume $c_t \in \ZZ$ and $|c_d| \ge 1$. For all
-$k \ge 1$ with $k > \sum_{t=0}^{d-1} |c_t|$, we have
+If $f$ is a nonzero constant, take $k_f = 0$. Otherwise, write
+$f(k) = c_d k^d + \sum_{t=0}^{d-1} c_t k^t$ with $d \ge 1$ and $c_d \neq 0$.
+Clearing denominators by a positive integer, assume $c_t \in \ZZ$ and
+$|c_d| \ge 1$. For all integers $k > \sum_{t=0}^{d-1} |c_t|$ (note $k \ge 1$),
 \[
   \left|\sum_{t=0}^{d-1} c_t k^t\right|
   \le \left(\sum_{t=0}^{d-1} |c_t|\right) k^{d-1}
   < k^d \le |c_d| k^d,
 \]
-so $f(k)$ has the exact sign of $c_d$. Applying this to the numerator and
-denominator of each $g \in \mathcal{F}$ and taking the maximum threshold over
-the finite family $\mathcal{F}$ yields $k_{\mathcal{F}}$.
+so $f(k)$ has the exact sign of $c_d$. For a rational function $g = P/Q \in \mathcal{F}$,
+if $g = 0$ take $k_g = k_Q$; otherwise take $k_g = \max(k_P, k_Q)$. Setting
+$k_{\mathcal{F}} = \max_{g \in \mathcal{F}} k_g$ completes the proof.
 \end{proof}
 
 \begin{lemma}[Coordinate-hyperplane characterization of faces]\label{lem:faces}
 Let $P = \{w \in \RR_{\ge 0}^m : A w = b\}$ be a nonempty bounded polytope in
-standard form, where $A \in \RR^{\rho \times m}$ and $b \in \RR^\rho$. Let
-$V_P = \vertP(P)$. For every subset $J \subseteq \{1,\ldots,m\}$, put
+standard form, where $A \in \RR^{\rho \times m}$ and $b \in \RR^\rho$, and put
+$V_P = \vertP(P)$. For every subset $J \subseteq \{1,\ldots,m\}$, define
 $F_J := \{w \in P : w_j = 0 \text{ for all } j \in J\}$. Then:
 \begin{enumerate}
-  \item Every nonempty face $F$ of $P$ equals $F_J$ for
-  $J(F) := \{j \in \{1,\ldots,m\} : v_j = 0 \text{ for all } v \in \vertP(F)\}$,
-  and conversely every $F_J$ is a face of $P$.
-  \item $\vertP(F_J) = \{v \in V_P : v_j = 0 \text{ for all } j \in J\}$.
-  \item The face lattice of $P$ is isomorphic (as a poset ordered by inclusion)
-  to the collection of vertex subsets
-  $\mathcal{L}(P) := \{\{v \in V_P : \forall j \in J,\, v_j = 0\} : J \subseteq \{1,\ldots,m\}\}$.
+  \item Every nonempty $F_J$ is a face of $P$, and conversely every nonempty
+  face $F$ of $P$ equals $F_J$ for
+  $J(F) := \{j \in \{1,\ldots,m\} : v_j = 0 \text{ for all } v \in \vertP(F)\}$.
+  \item For every $J \subseteq \{1,\ldots,m\}$,
+  $\vertP(F_J) = \{v \in V_P : v_j = 0 \text{ for all } j \in J\}$.
+  \item The face lattice of $P$ (including the empty face) is isomorphic as a
+  poset ordered by inclusion to
+  \[
+    \mathcal{L}(P) := \{\varnothing\} \cup
+    \bigl\{\{v \in V_P : \forall j \in J,\, v_j = 0\} : J \subseteq \{1,\ldots,m\}\bigr\}.
+  \]
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Since $P \subseteq \RR_{\ge 0}^m$, each coordinate functional $w \mapsto w_j$
-is nonnegative on $P$, so every $F_J = \arg\min_{w \in P} \sum_{j \in J} w_j$
-is a face of $P$. Because a face of a polytope is the convex hull of its
-extreme points, $\vertP(F_J) = V_P \cap F_J = \{v \in V_P : \forall j \in J,\, v_j = 0\}$,
-proving (2).
+Since $P \subseteq \RR_{\ge 0}^m$, the linear functional
+$w \mapsto \sum_{j \in J} w_j$ is nonnegative on $P$. Whenever $F_J \neq \varnothing$,
+this functional attains minimum $0$ precisely on $F_J$, so $F_J$ is an exposed
+face of $P$. Because a face of a polytope is the convex hull of its extreme
+points, $\vertP(F_J) = V_P \cap F_J = \{v \in V_P : \forall j \in J,\, v_j = 0\}$
+(which also holds trivially when $F_J = \varnothing$), proving (2).
 
-For (1), let $F = \arg\min_{w \in P} c^\top w$ be any nonempty face of $P$, and
-let $J := J(F)$. Every $v \in \vertP(F)$ lies in $F_J$, so $F \subseteq F_J$ by
-convexity. Conversely, let $w^*$ be the barycenter of $\vertP(F)$, and let
-$w \in F_J$ be arbitrary. Then $w^* \in F$, $w^*_j = 0 = w_j$ for all
-$j \in J$, and $w^*_j > 0$ for all $j \notin J$ (since for each $j \notin J$
-some $v \in \vertP(F)$ has $v_j > 0$). Choose $\varepsilon > 0$ small enough
-that $w^*_j + \varepsilon(w^*_j - w_j) \ge 0$ for all $j \notin J$. Define
-$u := w^* + \varepsilon(w^* - w)$. Then $u_j = 0$ for $j \in J$, $u_j \ge 0$
-for $j \notin J$, and $A u = (1+\varepsilon) A w^* - \varepsilon A w = b$, so
-$u \in P$. Since $w^*$ minimizes $c^\top x$ on $P$, we have
-$c^\top u \ge c^\top w^*$, which rearranges to $c^\top w \le c^\top w^*$. As
-$w \in P$, equality holds and $w \in F$. Thus $F = F_J$.
-
-Finally, (3) follows directly from (1) and (2) because a face $F$ is uniquely
-determined by its vertex set $\vertP(F)$ and $F_1 \subseteq F_2 \iff \vertP(F_1) \subseteq \vertP(F_2)$.
+Conversely, let $F = \arg\min_{w \in P} c^\top w$ be any nonempty face of $P$,
+and let $J := J(F)$. Every $v \in \vertP(F)$ lies in $F_J$, so $F \subseteq F_J$
+by convexity. For the reverse inclusion, let $w^*$ be the barycenter of
+$\vertP(F)$, and let $w \in F_J$ be arbitrary. Then $w^* \in F$,
+$w^*_j = 0 = w_j$ for all $j \in J$, and $w^*_j > 0$ for all $j \notin J$
+(since for each $j \notin J$ some $v \in \vertP(F)$ has $v_j > 0$). Choose
+$\varepsilon > 0$ small enough that $w^*_j + \varepsilon(w^*_j - w_j) \ge 0$
+for all $j \notin J$, and set $u := w^* + \varepsilon(w^* - w)$. Then
+$u_j = 0$ for $j \in J$, $u_j \ge 0$ for $j \notin J$, and
+$A u = (1+\varepsilon) A w^* - \varepsilon A w = b$, so $u \in P$. Since $w^*$
+minimizes $c^\top x$ on $P$, we have $c^\top u \ge c^\top w^*$, which
+rearranges to $c^\top w \le c^\top w^*$. As $w \in P$, equality holds and
+$w \in F$. Thus $F = F_J$, proving (1). Finally, (3) follows directly from
+(1) and (2), since every face is uniquely determined by its vertex set and
+$F_1 \subseteq F_2 \iff \vertP(F_1) \subseteq \vertP(F_2)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -472,40 +505,40 @@ any pure diagram appearing with strictly positive weight in a Boij-Soderberg
 decomposition of $\beta(S/I^k)$ has $d_0 = 0$, length $\ell \in [c, p]$, and
 $d_i \in \{rk + s : s \in S'_i\}$ for all $1 \le i \le \ell$; hence it equals
 $\widetilde{\pi}_j(k)$ for a unique $j \in \{1,\ldots,M\}$. Thus the polytope
-of all Boij-Soderberg decompositions of $\beta(S/I^k)$ is given by
+of all Boij-Soderberg decompositions of $\beta(S/I^k)$ is
 \[
   \widetilde{P}_k = \{w \in \RR_{\ge 0}^M : A(k) w = b(k)\},
 \]
-where the rows of $A(k) \in \QQ(k)^{|\mathcal{S}'| \times M}$ and
-$b(k) \in \QQ(k)^{|\mathcal{S}'|}$ are indexed by $(i, s) \in \mathcal{S}'$:
-by \eqref{eq:pure-rational}, every entry of $A(k)$ is a polynomial in $\QQ[k]$,
-and by Lemma~\ref{lem:support}(2), every entry of $b(k)$ is a polynomial in
-$\QQ[k]$ (with $b_{(0,0)}(k) = 1$ and row $(0,0)$ of $A(k)$ equal to
-$(1,1,\ldots,1)$). In particular, $\widetilde{P}_k$ lies inside the standard
-simplex $\Delta_{M-1}$ and is therefore compact for every $k > k_1$. Moreover,
-by the Boij-Soderberg decomposition theorem \cite{ES09,BS12}, $\widetilde{P}_k$
-is nonempty for every $k > k_1$.
+where the rows of $A(k) \in \QQ[k]^{|\mathcal{S}'| \times M}$ and
+$b(k) \in \QQ[k]^{|\mathcal{S}'|}$ are indexed by $(i, s) \in \mathcal{S}'$:
+by \eqref{eq:pure-rational} and Lemma~\ref{lem:support}(2), every entry is a
+polynomial in $\QQ[k]$, with $b_{(0,0)}(k) = 1$ and row $(0,0)$ of $A(k)$
+equal to $(1,1,\ldots,1)$. Thus $\widetilde{P}_k$ lies inside the standard
+simplex $\Delta_{M-1}$ and is compact for every $k > k_1$. By the
+Boij-Soderberg decomposition theorem \cite{ES09,BS12}, $\widetilde{P}_k$ is
+nonempty for every $k > k_1$.
 
 \medskip
 \noindent\textbf{Step 2: Redundant-row elimination over $\QQ(k)$.}
-Let $\rho := \rank_{\QQ(k)} A(k)$. Note that $\rho \ge 1$ because row $(0,0)$
-is nonzero. Choose a subset $R \subseteq \mathcal{S}'$ of size $|R| = \rho$
-such that the submatrix $A_R(k) \in \QQ(k)^{\rho \times M}$ has rank $\rho$
-over $\QQ(k)$, and fix a column subset $B_0$ of size $\rho$ such that
-$\det A_{R, B_0}(k) \not\equiv 0$ in $\QQ(k)$.
+Let $\rho := \rank_{\QQ(k)} A(k) \ge 1$. Choose a subset
+$R \subseteq \mathcal{S}'$ of size $|R| = \rho$ such that
+$A_R(k) \in \QQ(k)^{\rho \times M}$ has rank $\rho$ over $\QQ(k)$, and fix a
+column subset $B_0$ of size $\rho$ with $\det A_{R, B_0}(k) \not\equiv 0$ in
+$\QQ(k)$.
 
 For every remaining row $t \in \mathcal{S}' \setminus R$, since row $t$ lies
-in the $\QQ(k)$-row space of $A_R(k)$, there exists a unique row vector
-$\lambda_t(k) \in \QQ(k)^\rho$ such that $a_t^\top(k) = \lambda_t(k)^\top A_R(k)$
-in $\QQ(k)^M$. Consider the rational function
+in the $\QQ(k)$-row space of $A_R(k)$, there exists a unique column vector
+$\lambda_t(k) \in \QQ(k)^\rho$ such that
+$a_t^\top(k) = \lambda_t(k)^\top A_R(k)$ in $\QQ(k)^{1 \times M}$ (where
+$a_t^\top(k)$ denotes row $t$ of $A(k)$). Consider
 $\delta_t(k) := b_t(k) - \lambda_t(k)^\top b_R(k) \in \QQ(k)$. For every
 integer $k > k_1$ that is not a pole of $\lambda_t$, pick any
-$w \in \widetilde{P}_k$ (which is nonempty); then
+$w \in \widetilde{P}_k$; then
 $\delta_t(k) = (a_t^\top(k) - \lambda_t(k)^\top A_R(k)) w = 0$. Since
-$\delta_t(k)$ vanishes at infinitely many integers, $\delta_t \equiv 0$ in
-$\QQ(k)$. Enlarging $k_1$ to $k_2$ past all poles of $\lambda_t$
-($t \notin R$) and all roots of $\det A_{R, B_0}(k)$ (via
-Lemma~\ref{lem:rat-sign}), we obtain for every $k > k_2$:
+$\delta_t$ vanishes at infinitely many integers, $\delta_t \equiv 0$ in
+$\QQ(k)$. Enlarging $k_1$ to $k_2$ past all poles of $\lambda_t$ ($t \notin R$)
+and all roots of $\det A_{R, B_0}(k)$ via Lemma~\ref{lem:rat-sign}, we obtain
+for every $k > k_2$:
 \[
   \widetilde{P}_k = \{w \in \RR_{\ge 0}^M : A_R(k) w = b_R(k)\},
   \qquad \rank_\RR A_R(k) = \rho.
@@ -514,137 +547,171 @@ Lemma~\ref{lem:rat-sign}), we obtain for every $k > k_2$:
 \medskip
 \noindent\textbf{Step 3: Cramer vertices, degeneracy, and minimal diagram set.}
 For each column subset $B \subseteq \{1,\ldots,M\}$ of size $|B| = \rho$, let
-$d_B(k) := \det A_{R, B}(k) \in \QQ[k]$. Let
+$d_B(k) := \det A_{R, B}(k) \in \QQ[k]$, and let
 $\mathcal{B} := \{B : |B| = \rho \text{ and } d_B \not\equiv 0\}$. For each
 $B \in \mathcal{B}$, Cramer's rule defines the unique vector
-$x^{(B)}(k) \in \QQ(k)^M$ satisfying $x^{(B)}_j(k) = 0$ for $j \notin B$ and
+$x^{(B)}(k) \in \QQ(k)^M$ with $x^{(B)}_j(k) = 0$ for $j \notin B$ and
 $A_R(k) x^{(B)}(k) = b_R(k)$ in $\QQ(k)^\rho$.
 
-Consider the finite family $\mathcal{F} \subseteq \QQ(k)$ consisting of:
-\begin{itemize}
-  \item all determinants $d_B(k)$ for $B \in \mathcal{B}$;
-  \item all coordinates $x^{(B)}_j(k)$ for $B \in \mathcal{B}$ and $1 \le j \le M$;
-  \item all coordinate differences $x^{(B_1)}_j(k) - x^{(B_2)}_j(k)$ for
-  $B_1, B_2 \in \mathcal{B}$ and $1 \le j \le M$.
-\end{itemize}
-By Lemma~\ref{lem:rat-sign}, there exists $k_0 \ge k_2$ such that for all
-integers $k > k_0$, every function in $\mathcal{F}$ is pole-free and has
-constant strict sign ($-1$, $0$, or $+1$).
+Let $\mathcal{F} \subseteq \QQ(k)$ consist of all determinants $d_B$
+($B \in \mathcal{B}$), all coordinates $x^{(B)}_j$ ($B \in \mathcal{B}$,
+$1 \le j \le M$), and all pairwise coordinate differences
+$x^{(B_1)}_j - x^{(B_2)}_j$ ($B_1, B_2 \in \mathcal{B}$, $1 \le j \le M$). By
+Lemma~\ref{lem:rat-sign}, there exists $k_0 \ge k_2$ such that for all integers
+$k > k_0$, every function in $\mathcal{F}$ is pole-free and has constant strict
+sign ($-1$, $0$, or $+1$).
 
-Define the subset of eventually feasible bases
+Set
 \[
   \mathcal{B}_+ := \bigl\{B \in \mathcal{B} :
     x^{(B)}_j(k) \ge 0 \text{ for all } 1 \le j \le M \text{ and all } k > k_0\bigr\}.
 \]
-For every $k > k_0$, the standard characterization of extreme points of a
-standard-form polytope $\{w \in \RR_{\ge 0}^M : A_R(k) w = b_R(k)\}$ of full
-row rank $\rho$ states that $w \in \vertP(\widetilde{P}_k)$ if and only if
-$w = x^{(B)}(k)$ for some basis $B \in \mathcal{B}$ with $x^{(B)}(k) \ge 0$,
-which by definition of $k_0$ is equivalent to $B \in \mathcal{B}_+$.
-(Moreover, $\mathcal{B}_+$ is nonempty because $\widetilde{P}_k$ is nonempty
-and compact.)
+For every $k > k_0$, a feasible point $w \in \widetilde{P}_k$ is an extreme
+point if and only if the columns of $A_R(k)$ indexed by its positive support
+are linearly independent, i.e., if and only if $w = x^{(B)}(k)$ for some
+$B \in \mathcal{B}$ with $x^{(B)}(k) \ge 0$ (equivalently,
+$B \in \mathcal{B}_+$). Because $\widetilde{P}_k$ is nonempty and compact,
+$\mathcal{B}_+ \neq \varnothing$.
 
 Define an equivalence relation on $\mathcal{B}_+$ by $B_1 \sim B_2$ iff
-$x^{(B_1)} = x^{(B_2)}$ as elements of $\QQ(k)^M$. By our inclusion of all
-pairwise differences $x^{(B_1)}_j - x^{(B_2)}_j$ in $\mathcal{F}$, for every
-$k > k_0$ and every $B_1, B_2 \in \mathcal{B}_+$ we have
+$x^{(B_1)} = x^{(B_2)}$ in $\QQ(k)^M$. Since every difference
+$x^{(B_1)}_j - x^{(B_2)}_j$ lies in $\mathcal{F}$, for every $k > k_0$ we have
 $x^{(B_1)}(k) = x^{(B_2)}(k) \iff B_1 \sim B_2$. Let $V$ be the finite set of
 distinct rational vectors $\{x^{(B)} : B \in \mathcal{B}_+\} \subseteq \QQ(k)^M$.
 Then for every $k > k_0$, $\vertP(\widetilde{P}_k) = \{v(k) : v \in V\}$ with
 $u(k) \neq v(k)$ whenever $u \neq v$.
 
-Now let $J_{\mathrm{act}} := \{j \in \{1,\ldots,M\} : \exists v \in V,\, v_j \not\equiv 0\}$,
-and write $J_{\mathrm{act}} = \{j_1,\ldots,j_m\}$. For every $k > k_0$:
-\begin{itemize}
-  \item if $j \notin J_{\mathrm{act}}$, then $v_j(k) = 0$ for every vertex
-  $v(k) \in \vertP(\widetilde{P}_k)$, and hence $w_j = 0$ for every
-  $w \in \widetilde{P}_k$ (since $\widetilde{P}_k = \operatorname{conv}\vertP(\widetilde{P}_k)$);
-  \item if $j \in J_{\mathrm{act}}$, then some $v \in V$ has $v_j \not\equiv 0$
-  and $v_j(k) \ge 0$, hence $v_j(k) > 0$ for all $k > k_0$.
-\end{itemize}
-Projecting onto the coordinates in $J_{\mathrm{act}}$ defines the minimal
-translated family $\pi_t(k) := \widetilde{\pi}_{j_t}(k)$ ($1 \le t \le m$),
-identifies $\widetilde{P}_k$ isomorphically with $P_k \subseteq \RR_{\ge 0}^m$,
-and sets $h_v(k) := (v_{j_1}(k),\ldots,v_{j_m}(k)) \in \QQ(k)^m$ for each
-$v \in V$. This establishes Part~(1) and Part~(2)(a).
+Let $J_{\mathrm{act}} := \{j \in \{1,\ldots,M\} : \exists v \in V,\, v_j \not\equiv 0\} = \{j_1,\ldots,j_m\}$.
+For every $k > k_0$: if $j \notin J_{\mathrm{act}}$, then $v_j(k) = 0$ for all
+$v \in V$ and hence $w_j = 0$ for all $w \in \widetilde{P}_k$ (since
+$\widetilde{P}_k = \operatorname{conv}\vertP(\widetilde{P}_k)$); if
+$j \in J_{\mathrm{act}}$, then some $v \in V$ satisfies $v_j(k) > 0$.
+Projecting onto the coordinates in $J_{\mathrm{act}}$ is an affine isomorphism
+onto $P_k \subseteq \RR_{\ge 0}^m$, defines the minimal translated family
+$\pi_t(k) := \widetilde{\pi}_{j_t}(k)$ ($1 \le t \le m$), and yields
+$h_v(k) := (v_{j_1}(k),\ldots,v_{j_m}(k)) \in \QQ(k)^m$. This establishes
+Part~(1) and Part~(2)(a).
 
 \medskip
 \noindent\textbf{Step 4: Constancy of the face lattice.}
-For every subset $J \subseteq \{1,\ldots,m\}$ and every $k > k_0$, by our
-choice of $k_0$ we have $h_v(k)_j = 0 \iff (h_v)_j \equiv 0$ in $\QQ(k)$ for
-all $v \in V$ and $j \in J$. Hence the vertex set
-\[
-  S_J := \{v \in V : (h_v)_j \equiv 0 \text{ in } \QQ(k) \text{ for all } j \in J\}
-\]
-is completely independent of $k$. By Lemma~\ref{lem:faces}(3), for every
-$k > k_0$ the face lattice of $P_k$ is isomorphic to the fixed poset
-$\{S_J : J \subseteq \{1,\ldots,m\}\}$ ordered by inclusion. Thus all $P_k$
-($k > k_0$) share a single combinatorial type (that of a fixed polytope $P_I$,
-e.g.\ $P_{k_0+1}$), proving Part~(2)(b).
+For every $J \subseteq \{1,\ldots,m\}$ and every $k > k_0$, our choice of $k_0$
+ensures $h_v(k)_j = 0 \iff (h_v)_j \equiv 0$ in $\QQ(k)$ for all $v \in V$ and
+$j \in J$. Hence
+$S_J := \{v \in V : (h_v)_j \equiv 0 \text{ in } \QQ(k) \text{ for all } j \in J\}$
+is independent of $k$. By Lemma~\ref{lem:faces}(3), for every $k > k_0$ the
+face lattice of $P_k$ is isomorphic to the fixed poset
+$\{\varnothing\} \cup \{S_J : J \subseteq \{1,\ldots,m\}\}$ ordered by
+inclusion. Thus all $P_k$ ($k > k_0$) share a single combinatorial type,
+proving Part~(2)(b).
 
 \medskip
 \noindent\textbf{Step 5: Rational limits as $k \to \infty$.}
 For every $v \in V$ and $1 \le t \le m$, we have $h_v(k)_t \in [0, 1]$ for all
 integers $k > k_0$ because $\sum_{t=1}^m h_v(k)_t = 1$ and $h_v(k)_t \ge 0$.
-For any univariate rational function $g(k) = P(k)/Q(k) \in \QQ(k)$ that stays
-bounded as $k \to \infty$, we must have $\deg P \le \deg Q$; hence
-$g(\infty) := \lim_{k \to \infty} g(k)$ exists and lies in $\QQ$ (equal to $0$
-if $\deg P < \deg Q$, and to the ratio of leading coefficients if
-$\deg P = \deg Q$). Continuity of the simplex constraints yields
-$h_v(\infty) \in \Delta_{m-1} \cap \QQ^m$, proving Part~(2)(c).
+Any univariate rational function $g(k) = P(k)/Q(k) \in \QQ(k)$ bounded as
+$k \to \infty$ satisfies $\deg P \le \deg Q$, so
+$g(\infty) := \lim_{k \to \infty} g(k)$ exists in $\QQ$. By closedness of
+$\Delta_{m-1}$, we have $h_v(\infty) \in \Delta_{m-1} \cap \QQ^m$, proving
+Part~(2)(c).
 \end{proof}
 
-\begin{remark}[Effective threshold and degenerate limits]
-The threshold $k_0$ is effective whenever the polynomials $q_{i,s}(k)$ and the
-Betti table support are given explicitly, as it is bounded by the maximum of
-the Cauchy-type root bounds $\sum_{t=0}^{d-1} |c_t|$ from
-Lemma~\ref{lem:rat-sign} over the finite family $\mathcal{F}$. Notice also
-that while $h_u(k) \neq h_v(k)$ for all $k > k_0$, distinct vertices may
-coalesce in the limit $k \to \infty$ (i.e.\ $h_u(\infty) = h_v(\infty)$ is
-possible), so $P_\infty := \operatorname{conv}\{h_v(\infty) : v \in V\}$ need
-not have the same combinatorial type as $P_I$.
+\begin{remark}[Constant-matrix rescaling]\label{rem:const-matrix}
+The positive diagonal change of variables
+$z_{\mathbf{s}} := D_{\mathbf{s}}(k)\, w_{\mathbf{s}}$, where
+$D_{\mathbf{s}}(k) := \prod_{a=1}^\ell (rk + s_a) > 0$, transforms the
+positive-column rows of $A(k) w = b(k)$ (after multiplying row $(i, s)$ by
+$rk + s$) into a linear system $C z = \widehat{b}(k)$ with $z \ge 0$ in which
+the coefficient matrix $C$ has entries $1/\prod_{a \neq i} |s_a - s_i|$
+\emph{completely independent of $k$} and $\widehat{b}(k)$ is a polynomial
+vector. Since the zeroth alternating-moment identity makes row $(0,0)$
+redundant and all scalings $D_{\mathbf{s}}(k)$ are strictly positive, the
+vertex-coordinate zero incidences of $\{z \ge 0 : C z = \widehat{b}(k)\}$
+coincide with those of $P_k$. We retain the $w$-coordinates in the proof of
+Theorem~\ref{thm:main} to obtain the rational trajectories $h_v(k) \in \QQ(k)^m$
+and simplex limits directly, and we use the scaled coordinates $z_{\ell h}$ in
+Section~\ref{sec:examples}.
+\end{remark}
+
+\begin{remark}[Effectivity and limiting polytope]
+The threshold $k_0$ satisfies
+$k_0 \le \max\{1, k_{\mathrm{Betti}}, k_{\mathrm{pole}}, k_{\mathrm{sign}}\}$,
+where $k_{\mathrm{Betti}}$ is the Betti-validity threshold $k_1$ from
+Lemma~\ref{lem:support}, $k_{\mathrm{pole}}$ clears all poles of $\lambda_t$
+and roots of the chosen nonzero minor $\det A_{R, B_0}$, and $k_{\mathrm{sign}}$
+is the maximum of the root bounds from Lemma~\ref{lem:rat-sign} over
+$\mathcal{F}$. In particular, $k_0$ is effective whenever $k_{\mathrm{Betti}}$
+and the polynomials $q_{i,s}(k)$ are supplied explicitly. Note also that the
+general argument allows distinct rational trajectories $h_u(k), h_v(k)$ to
+coalesce as $k \to \infty$ ($h_u(\infty) = h_v(\infty)$), so the limit
+polytope $\operatorname{conv}\{h_v(\infty) : v \in V\}$ need not preserve the
+combinatorial type of $P_I$ in general.
 \end{remark}
 
 \section{Worked Examples: Paths \texorpdfstring{$P_5$, $P_6$}{P5, P6} (with Errata), and \texorpdfstring{$P_7$}{P7}}\label{sec:examples}
 
 Let $S = K[x_1,\ldots,x_n]$ and $I(P_n) = (x_1 x_2, x_2 x_3, \ldots, x_{n-1} x_n)$,
-whose minimal vertex cover has size $\htI(I(P_n)) = \lfloor n/2 \rfloor$.
-By Engstrom and Noren \cite{EN12}, for all $k \ge 1$ and $i \ge 1$,
+whose minimum vertex cover has size $\htI(I(P_n)) = \lfloor n/2 \rfloor$.
+We adopt the standard convention that $\binom{a}{b} = 0$ unless $0 \le b \le a$
+with $a \ge 0$. By Engstrom and Noren \cite{EN12}, for all $k \ge 1$ and
+$i \ge 1$,
 \[
   \beta_{i,j}\bigl(S/I(P_n)^k\bigr)
   = \binom{n+3k-j-2}{2j-3i-3k+3}
     \binom{n+4k+2i-2j-4}{2k+2i-j-2}
     \binom{j-i-k}{k-1}.
 \]
+Setting $j = 2k + i - 1 + d$ rewrites this as
+$\binom{n+k-i-1-d}{n-2-3d}\binom{n-2-2d}{i-1-d}\binom{k-1+d}{k-1}$.
+For $n \in \{5, 6, 7\}$, only $d \in \{0, 1\}$ occur, yielding the exact
+supports and polynomial entries below. Moreover, every admissible pure diagram
+of length $\ell$ has positive-column offsets $\{0,\ldots,\ell\} \setminus \{h\}$
+for some $1 \le h \le \ell$ (shifted by $t := 2k$). Applying the positive
+diagonal scaling of Remark~\ref{rem:const-matrix} in the form
+\[
+  z_{\ell h} := \frac{w_{\ell h}}{\ell!}
+  \prod_{\substack{0 \le a \le \ell \\ a \neq h}} (t + a)
+\]
+and multiplying each positive-column Betti row at degree $t + s$ by $t + s$
+produces a constant-coefficient system in the variables $z_{\ell h} \ge 0$
+(with row $(0,0)$ redundant by the zeroth moment identity).
 
 \subsection{The path \texorpdfstring{$P_5$ ($n = 5$, $\htI = 2$, $k \ge 3$)}{P5 (n=5, ht=2, k>=3)}}
 
 For $k \ge 3$, $\beta(S/I(P_5)^k)$ is supported on the $7$ positions
 $(0,0)$, $(1,2k)$, $(2,2k+1)$, $(2,2k+2)$, $(3,2k+2)$, $(3,2k+3)$, $(4,2k+3)$,
 with polynomial entries
-\[
-  \left(1,\; \binom{k+3}{3},\; 3\binom{k+2}{3},\; k,\; 3\binom{k+1}{3},\; k,\; \binom{k}{3}\right).
-\]
-There are $m = 6$ translated pure diagrams with offset sequences
-$(0,1)$, $(0,2)$, $(0,1,2)$, $(0,1,3)$, $(0,2,3)$, $(0,1,2,3)$ (adding $2k$ to
-each entry, with $d_0 = 0$). The matrix $A(k)$ has rank $5$ and nullity $1$.
-The polytope $P_k$ is a line segment with two rational vertices $u_1(k), u_2(k)$
-whose exact coordinates over the common denominator
-$D_5(k) = 4(k+1)(2k+1)(2k+3)$ are:
+$\bigl(1,\; \binom{k+3}{3},\; 3\binom{k+2}{3},\; k,\; 3\binom{k+1}{3},\; k,\; \binom{k}{3}\bigr)$.
+There are $m = 6$ admissible pure diagrams with offset sequences
+$(0,1)$, $(0,2)$, $(0,1,2)$, $(0,1,3)$, $(0,2,3)$, $(0,1,2,3)$ (corresponding
+respectively to $(\ell, h) = (2,2),(2,1),(3,3),(3,2),(3,1),(4,4)$). In the
+$z_{\ell h}$ coordinates, direct elimination yields
+\begin{align*}
+  z_{44} &= \frac{(2k+3)\binom{k}{3}}{4}, &
+  z_{33} &= \frac{k(k-1)(5k+8)}{6}, \\
+  z_{22} + z_{21} &= \frac{k(k+1)}{2}, &
+  3 z_{31} &= 2k(k+1) - z_{21}, &
+  z_{32} &= k(2k+3) - 2 z_{31}.
+\end{align*}
+(The two remaining low-degree rows hold automatically by the alternating moment
+identities $e_0 = e_1 = 0$.) Thus $\rank A(k) = 5$, the nullity is $1$, and for
+every $k \ge 3$ the feasible set is precisely the interval
+$0 \le z_{21} \le k(k+1)/2$, on which $z_{31}, z_{32}, z_{33}, z_{44}$ are all
+strictly positive (while $z_{44} = 0$ at $k = 2$). Converting the two endpoints
+$z_{21} = 0$ and $z_{21} = k(k+1)/2$ back to $w_{\ell h}$ proves completeness
+of the two vertices for all $k \ge 3$: over
+$D_5(k) = 4(k+1)(2k+1)(2k+3)$,
 \begin{align*}
   u_1(k) = \frac{1}{D_5(k)}\Bigl(&2(k+1)^2(2k+3),\; 0,\; (2k+3)(k-1)(5k+8),\\
            &4(k+1)(2k+5),\; 4(k+1)(2k+1),\; (2k+3)(k-2)(k-1)\Bigr), \\
   u_2(k) = \frac{1}{D_5(k)}\Bigl(&0,\; (k+1)(2k+1)(2k+3),\; (2k+3)(k-1)(5k+8),\\
            &12(k+1)(k+2),\; 3(k+1)(2k+1),\; (2k+3)(k-2)(k-1)\Bigr).
 \end{align*}
-Every nonzero entry is strictly positive for all $k \ge 3$ (while $w_6(2) = 0$),
-both vertices sum to $1$, and all $7$ row equations hold identically in
-$\QQ(k)$ (verified in Lean~4 by \texttt{p5\_u1\_satisfies\_all7} and
+All $7$ row equations hold identically (Lean: \texttt{p5\_u1\_satisfies\_all7},
 \texttt{p5\_u2\_satisfies\_all7}). As $k \to \infty$, they converge to
 $(\frac{1}{4}, 0, \frac{5}{8}, 0, 0, \frac{1}{8})$ and
-$(0, \frac{1}{4}, \frac{5}{8}, 0, 0, \frac{1}{8})$, respectively.
+$(0, \frac{1}{4}, \frac{5}{8}, 0, 0, \frac{1}{8})$.
 
-\subsection{The path \texorpdfstring{$P_6$ ($n = 6$, $\htI = 3$, $k \ge 4$)}{P6 (n=6, ht=3, k>=4)} and Errata in Engstrom (2013)}
+\subsection{The path \texorpdfstring{$P_6$ ($n = 6$, $\htI = 3$, $k \ge 4$)}{P6 (n=6, ht=3, k>=4)} and Errata in arXiv:1312.6981}
 
 This is the illustrative example of Engstrom \cite[Section~2]{Eng13}. For
 $k \ge 4$, $\beta(S/I(P_6)^k)$ is supported on the $9$ positions
@@ -654,18 +721,34 @@ $(4,2k+4)$, $(5,2k+4)$, with entries
   \Bigl(1,\; \binom{k+4}{4},\; 4\binom{k+3}{4},\; k(k+2),\; 6\binom{k+2}{4},\\
         2k(k+1),\; 4\binom{k+1}{4},\; k^2,\; \binom{k}{4}\Bigr).
 \end{multline*}
-Its first three alternating moments $e_0, e_1, e_2$ vanish identically for all
-$k$ (by the Lean~4 theorem \texttt{p6\_moments\_vanish}).
-There are $m = 8$ translated pure diagrams $\pi_1(k),\ldots,\pi_8(k)$ with
-offset sequences (shifted by $+2k$):
+Its first three alternating moments $e_0, e_1, e_2$ vanish identically (Lean:
+\texttt{p6\_moments\_vanish}). The $m = 8$ admissible pure diagrams
+$\pi_1,\ldots,\pi_8$ correspond to $(\ell, h)$ in the order
+\[
+  (3,3),\; (3,2),\; (3,1),\; (4,4),\; (4,3),\; (4,2),\; (4,1),\; (5,5),
+\]
+i.e.\ offset sequences $(0,1,2)$, $(0,1,3)$, $(0,2,3)$, $(0,1,2,3)$,
+$(0,1,2,4)$, $(0,1,3,4)$, $(0,2,3,4)$, $(0,1,2,3,4)$ (shifted by $+2k$).
+Put $M := 2k(k+1)(k+2)/3$. Exact elimination in the $z_{\ell h}$ coordinates
+fixes $z_{55} = (2k+4)\binom{k}{4}/5$ and
+$z_{44} = k(k-1)(k-2)(7k+15)/24$, and reduces the remaining six variables to
 \begin{align*}
-  \pi_1 &: (0,1,2), & \pi_2 &: (0,1,3), & \pi_3 &: (0,2,3), & \pi_4 &: (0,1,2,3), \\
-  \pi_5 &: (0,1,2,4), & \pi_6 &: (0,1,3,4), & \pi_7 &: (0,2,3,4), & \pi_8 &: (0,1,2,3,4).
+  z_{33} + z_{32} + z_{31} &= M, &
+  z_{41} &= \frac{M - z_{31}}{2}, \\
+  z_{43} &= \frac{k(k-1)(2k+5)}{3} - \frac{z_{33}}{2}, &
+  z_{42} &= \frac{k(k^2-1)}{6} + \frac{z_{33} + 3 z_{31}}{4}.
 \end{align*}
-The $9 \times 8$ matrix $A(k)$ has rank $6$ and nullity $2$. Writing the
-three vertices in reduced form (over their common denominator
-$D_6(k) = 4(k+1)(k+2)(2k+1)(2k+3)$ as used in \texttt{p6\_D}), for all
-$k \ge 4$ they are:
+On the simplex $z_{33}, z_{32}, z_{31} \ge 0$, $z_{33} + z_{32} + z_{31} = M$,
+we have $z_{41} \ge 0$ (vanishing solely at $z_{31} = M$),
+$z_{42} > 0$, and $\min z_{43} = k(k^2 - 7)/3 > 0$ for all $k \ge 3$ (whereas
+at $k = 2$, the bound $z_{43} \ge 0$ truncates the corner $z_{33} = M$,
+producing a quadrilateral). This proves analytically for all $k \ge 3$ that
+$\rank A(k) = 6$, the nullity is $2$, and $P_k$ is precisely a triangle whose
+three vertices correspond to $z_{31} = M$, $z_{33} = M$, and $z_{32} = M$.
+
+Converting back to $w_{\ell h}$ gives the three exact vertices for all
+$k \ge 4$ (over common denominator $D_6(k) = 4(k+1)(k+2)(2k+1)(2k+3)$ in
+\texttt{p6\_D}):
 \begin{align*}
   v_1(k) = \Bigl(&0,\; 0,\; \frac{k+2}{2k+3},\; w_4(k),\\
                  &\frac{(k-1)(2k+5)}{(k+1)(k+2)(2k+1)},\; \frac{(k+1)(4k+5)}{(k+2)(2k+1)(2k+3)},\; 0,\; w_8(k)\Bigr), \\
@@ -680,104 +763,153 @@ where
   \qquad
   w_8(k) = \frac{(k-3)(k-2)(k-1)}{4(k+1)(2k+1)(2k+3)}.
 \]
-(Note that our $v_1, v_2, v_3$ correspond to Engstrom's labels $h_1, h_3, h_2$,
-respectively.) All $9$ row equations and $\sum_{j=1}^8 w_j = 1$ hold identically
-for all $k$ (Lean theorems \texttt{p6\_v1\_satisfies\_all9},
-\texttt{p6\_v2\_satisfies\_all9}, \texttt{p6\_v3\_satisfies\_all9}, and
-\texttt{p6\_vertices\_sum\_one}); all nonzero coordinates are strictly positive
-for all $k \ge 4$ (\texttt{p6\_all\_coords\_pos}); the three vertices are
-pairwise distinct for all $k \ge 4$ (\texttt{p6\_vertices\_distinct}); and
-$v_1(k)$ is degenerate across the three feasible $6$-column bases
-$\{1,3,4,5,6,8\}$, $\{2,3,4,5,6,8\}$, and $\{3,4,5,6,7,8\}$ (verified
-symbolically in \texttt{scripts/verify\_zero\_float.py}). The polytope $P_k$ is
-a triangle for all $k \ge 4$ (with coordinate-hyperplane masks $w_1=0 \mapsto \{v_1,v_3\}$,
-$w_2=0 \mapsto \{v_1,v_2\}$, $w_3=0 \mapsto \{v_2,v_3\}$, $w_7=0 \mapsto \{v_1\}$;
-verified exhaustively over all $\binom{8}{6} = 28$ bases for $4 \le k \le 15$
-by exact rational arithmetic). Its exact threshold is $k_0 = 3$ (at $k = 3$,
-$w_8(3) = 0$). As $k \to \infty$, the triangle converges to the nondegenerate
-limit triangle with vertices
+(Here $v_1, v_2, v_3$ correspond to Engstrom's labels $h_1, h_3, h_2$.)
+All $9$ row equations and $\sum_{j=1}^8 w_j = 1$ hold identically in Lean~4
+(\texttt{p6\_v1\_satisfies\_all9}, \texttt{p6\_v2\_satisfies\_all9},
+\texttt{p6\_v3\_satisfies\_all9}, \texttt{p6\_vertices\_sum\_one}); all
+nonzero entries are strictly positive for $k \ge 4$ (\texttt{p6\_all\_coords\_pos});
+and the three vertices are pairwise distinct for $k \ge 4$
+(\texttt{p6\_vertices\_distinct}). The vertex $v_1(k)$ has positive support
+$\{3,4,5,6,8\}$ and is degenerate across the three feasible $6$-column bases
+$\{1,3,4,5,6,8\}$, $\{2,3,4,5,6,8\}$, and $\{3,4,5,6,7,8\}$. The
+coordinate-hyperplane vertex masks for $k \ge 4$ are $w_1 = 0 \mapsto \{v_1,v_3\}$,
+$w_2 = 0 \mapsto \{v_1,v_2\}$, $w_3 = 0 \mapsto \{v_2,v_3\}$, and
+$w_7 = 0 \mapsto \{v_1\}$. Thus the exact threshold for the abstract triangle
+is $k_0 = 2$ (valid for all $k \ge 3$), while the exact threshold for the full
+eight-diagram active family is $k_0 = 3$ (valid for all $k \ge 4$, since
+$w_8(3) = 0$). As $k \to \infty$, the vertices converge to the affinely
+independent points
 \begin{align*}
   v_1(\infty) &= \bigl(0, 0, \tfrac{1}{2}, \tfrac{7}{16}, 0, 0, 0, \tfrac{1}{16}\bigr),\\
   v_2(\infty) &= \bigl(\tfrac{1}{2}, 0, 0, \tfrac{7}{16}, 0, 0, 0, \tfrac{1}{16}\bigr),\\
   v_3(\infty) &= \bigl(0, \tfrac{1}{2}, 0, \tfrac{7}{16}, 0, 0, 0, \tfrac{1}{16}\bigr).
 \end{align*}
 
-\begin{proposition}[Three typographical errata in Engstrom \cite{Eng13}, Section~2]\label{prop:errata}
-In the printed formulas for $P_6$ in \cite[Section~2]{Eng13}, the following three
-expressions differ from the true rational vertex coordinates:
+\begin{proposition}[Three typographical discrepancies in arXiv:1312.6981]\label{prop:errata}
+Comparing verbatim against the \LaTeX{} source of Engstrom \cite[Section~2]{Eng13}
+(arXiv:1312.6981; any differences in the 2015 proceedings volume were not
+inspected), the following three printed expressions differ from the true
+rational vertex coordinates of $P_6$:
 \begin{enumerate}
   \item $w_4(k)$ is printed with numerator factor $(7k+5)$ instead of
-  $(7k+15)$; at $k = 4$, the printed value is $1/10$ whereas the true value is
-  $43/330$.
+  $(7k+15)$ (at $k = 4$: $1/10$ versus $43/330$).
   \item The second coordinate of $h_2(k)$ (our $v_3(k)$) is printed as
-  $2(k+2)^2/((2k+3)(2k+1))$ instead of $2(k+1)(k+2)/((2k+3)(2k+1))$; at $k = 4$,
-  the printed value is $8/11$ whereas the true value is $20/33$.
+  $2(k+2)^2/((2k+3)(2k+1))$ instead of $2(k+1)(k+2)/((2k+3)(2k+1))$
+  (at $k = 4$: $8/11$ versus $20/33$).
   \item The sixth coordinate of $h_3(k)$ (our $v_2(k)$) is printed as
-  $(k+1)/((2k+3)(2k+1)(k+2))$ instead of $(k+1)/((2k+3)(k+2))$; at $k = 4$,
-  the printed value is $5/594$ whereas the true value is $5/66$.
+  $(k+1)/((2k+3)(2k+1)(k+2))$ instead of $(k+1)/((2k+3)(k+2))$
+  (at $k = 4$: $5/594$ versus $5/66$).
 \end{enumerate}
-All three inequalities at $k = 4$ are verified in Lean~4 by
-\texttt{p6\_engstrom\_errata\_k4} (with zero axioms).
+Lean theorem \texttt{p6\_engstrom\_errata\_k4} checks these three arithmetic
+inequalities at $k = 4$ (it does not certify the historical source text).
 \end{proposition}
 
-\subsection{Delayed multi-regime stabilization in \texorpdfstring{$P_7$ ($n = 7$, $\htI = 3$)}{P7 (n=7, ht=3)}}
+\subsection{Multi-regime stabilization in \texorpdfstring{$P_7$ ($n = 7$, $\htI = 3$)}{P7 (n=7, ht=3)}}
 
-To illustrate that the stability threshold $k_0$ can be substantially larger
-than the support-stabilization threshold ($k \ge 5$, i.e.\ $k_1 = 4$), we computed the exact
-rational vertex zero-mask signature of $P_k$ for $I(P_7) = (x_1 x_2, \ldots, x_6 x_7)$
-via \texttt{scripts/verify\_zero\_float.py} (exact Python \texttt{Fraction}
-arithmetic, enumerating all $\binom{13}{8} = 1287$ bases at each $k$). For all
-$k \ge 5$, $\beta(S/I(P_7)^k)$ has $11$ nonzero positions, $m = 13$ translated
-pure diagrams (all $13$ active with strictly positive weight at every tested
-$k$), matrix rank $\rho = 8$, and polytope dimension $5$. Table~\ref{tab:p7}
-records all combinatorial transitions observed across
-$k \in \{5,\ldots,35\} \cup \{50, 100, 1000, 5000\}$.
+For all $k \ge 5$, $\beta(S/I(P_7)^k)$ has $11$ nonzero positions (whereas
+$k = 4$ has $10$ positions and $\pd = 5$), $m = 13$ admissible pure diagrams
+($(\ell, h)$ with $3 \le \ell \le 5, 1 \le h \le \ell$, plus $(6,6)$),
+matrix rank $\rho = 8$, and polytope dimension $5$. Normalizing further by
+$q_{\ell h} := 3 z_{\ell h} / (k(k+1)(k+2))$ and choosing the five free
+coordinates
+\[
+  a = 2 q_{33},\quad b = 2 q_{32},\quad u = \tfrac{10}{3} q_{54},\quad
+  x = u + \tfrac{20}{3} q_{53},\quad y = \tfrac{20}{3} q_{51},
+\]
+with $\tau := 30/((k+1)(k+2))$, $J := \frac{5}{2}k - \frac{15}{2} + \tau$,
+$E := 10 - 2\tau$, $W := 10k - 15 + \tau$,
+$L := 5k - \frac{35}{2} + \tau + a + \frac{3}{2} b$, and
+$R := 2k + 5 + a + b$, exact elimination yields the remaining coordinates:
+\begin{align*}
+  q_{66} &= \frac{(k-4)(k-3)(k-2)(k-1)(2k+5)}{240(k+1)(k+2)}, &
+  q_{55} &= \frac{3(k-3)(k-2)(k-1)(3k+8)}{40(k+1)(k+2)}, \\
+  2 q_{31} &= 1 - a - b, &
+  4 q_{44} &= 3(J - u), \\
+  4 q_{43} &= E + 3u - a - x, &
+  4 q_{42} &= x + y - L, \\
+  4 q_{41} &= R - y, &
+  10 q_{52} &= W - x - 2y.
+\end{align*}
+(All $11$ Betti equations hold identically in $(k, a, b, u, x, y)$; verified
+symbolically in \texttt{scripts/verify\_zero\_float.py}.) Thus for every
+$k \ge 5$, $P_k$ is affinely isomorphic to the $5$-dimensional polytope
+\[
+  a, b \ge 0,\quad a + b \le 1,\quad
+  0 \le u \le J,\quad
+  u \le x \le E + 3u - a,\quad
+  \max(0, L - x) \le y \le \min\bigl(R,\, (W - x)/2\bigr).
+\]
+Set $H := L - R = 3k - \frac{45}{2} + \tau + \frac{b}{2}$ and
+$U := W - 2R = 6k - 25 + \tau - 2a - 2b$. The exact linear identity
+\[
+  H - J = \frac{k - 30 + b}{2}
+\]
+explains the late transition between $k = 30$ and $k = 31$. At $k = 30$,
+$H - J = b/2 \ge 0$, so $x \ge H \ge J \ge u$ makes the inequality $x \ge u$
+(i.e.\ $q_{53} \ge 0$) redundant, though it still attains equality on the face
+$b = 0, u = J, x = H, y = R$. For every $k \ge 31$, $H - J > 0$ makes
+$q_{53} \ge 0$ strictly redundant everywhere, changing the labeled zero-mask
+signature without adding or removing any face of the abstract face lattice!
+Indeed, checking the other section orderings on the triangle
+$a, b \ge 0, a + b \le 1$ gives $L - H = a + b + 2k + 5 > 0$,
+$U - L = (2k - 15 - 6a - 7b)/2 > 0$,
+$(E + 3J - a) - U = (3k + 25 + 2a + 4b)/2 > 0$, and $H - (E - a) > 0$ for all
+$k \ge 30$, confirming that the abstract combinatorial type stabilizes at
+$k = 30$ (with $9$ facets of sizes $[9,9,12,12,15,15,16,16,16]$).
+
+Table~\ref{tab:p7} records the seven labeled zero-mask regimes and six distinct
+abstract combinatorial types observed via exact \texttt{Fraction} computation
+in \texttt{scripts/verify\_zero\_float.py} (which enumerates all
+$\binom{13}{8} = 1287$ eight-column subsets, testing nonsingularity and
+nonnegativity, over $k \in \{5,\ldots,35\} \cup \{50, 100, 1000, 5000\}$).
+Note that every adjacent pair among the first six rows has a distinct
+facet-size histogram, whereas $k = 30$ and $k = 31$ share the exact same
+abstract vertex-facet incidence structure.
 
 \begin{table}[ht]
 \centering
-\small
-\caption{Exact combinatorial transitions of the $5$-dimensional decomposition polytope $P_k$ for $I(P_7)$ computed by \texttt{scripts/verify\_zero\_float.py} over $k \in \{5,\ldots,35\} \cup \{50,100,1000,5000\}$. Each row marks a change in the vertex zero-mask signature from the preceding tested $k$.}\label{tab:p7}
-\begin{tabular}{@{}ccccc@{}}
+\footnotesize
+\caption{Labeled zero-mask regimes and facet-size histograms of the $5$-dimensional polytope $P_k$ for $I(P_7)$ computed by \texttt{scripts/verify\_zero\_float.py} over the sampled powers $k \in \{5,\ldots,35\} \cup \{50, 100, 1000, 5000\}$. Every tested power has $13/13$ active diagrams and $\rank A(k) = 8$.}\label{tab:p7}
+\begin{tabular}{@{}cccll@{}}
 \toprule
-$k$ & $|\vertP(P_k)|$ & Active diagrams & $\rank A(k)$ & Regime \\
+$k$ & $|\vertP(P_k)|$ & Facets & Sorted facet vertex counts & Regime / abstract type \\
 \midrule
-5  & 37 & 13/13 & 8 & Regime 1 \\
-6  & 36 & 13/13 & 8 & Regime 2 ($k=6,7$) \\
-8  & 36 & 13/13 & 8 & Regime 3 ($k=8,9,10$; basis flip) \\
-11 & 30 & 13/13 & 8 & Regime 4 ($11 \le k \le 28$) \\
-29 & 28 & 13/13 & 8 & Regime 5 ($k=29$) \\
-30 & 24 & 13/13 & 8 & Regime 6 ($k=30$) \\
-31 & 24 & 13/13 & 8 & Regime 7 ($31 \le k \le 35$ and $50, 100, 1000, 5000$) \\
+5  & 37 & 11 & $[9,12,14,14,15,16,16,18,24,24,24]$ & Mask 1 / Type 1 \\
+6  & 36 & 11 & $[9,9,12,12,15,15,18,18,24,24,24]$  & Mask 2 / Type 2 ($k=6,7$) \\
+8  & 36 & 11 & $[9,9,9,9,18,18,18,18,24,24,24]$    & Mask 3 / Type 3 ($k=8,9,10$) \\
+11 & 30 & 10 & $[9,9,9,15,15,15,18,20,20,20]$      & Mask 4 / Type 4 ($11 \le k \le 28$) \\
+29 & 28 & 10 & $[7,9,9,14,14,15,17,18,18,20]$      & Mask 5 / Type 5 ($k=29$) \\
+30 & 24 & 9  & $[9,9,12,12,15,15,16,16,16]$        & Mask 6 / Type 6 ($k=30$) \\
+31 & 24 & 9  & $[9,9,12,12,15,15,16,16,16]$        & Mask 7 / Type 6 ($k \in [31,35] \cup \{50,100,1000,5000\}$) \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Even after the vertex count drops to $24$ at $k = 30$, a further zero-mask
-transition occurs at $k = 31$, before matching identically at
-$k = 31,\ldots,35, 50, 100, 1000, 5000$. This illustrates concretely that
-small-$k$ experiments alone can miss late combinatorial transitions. (We do not
-claim an analytical proof that $k_0 = 30$ is the final transition for $P_7$;
-Theorem~\ref{thm:main} guarantees that a finite final threshold $k_0$ exists.)
 
 \appendix
 \section{Verification Scope and Formalization Audit}\label{app:verification}
 
 \subsection{Exact vs.\ numerical computational checks}
 \begin{itemize}
-  \item \textbf{Exact zero-float script (\texttt{scripts/verify\_zero\_float.py}):}
-  Verified by its own AST gate to contain $(0, 0, 0)$ float literals,
-  \texttt{float()} calls, and banned floating-point imports. Verifies:
-  (i) the Lagrange divided-difference identity \eqref{eq:lagrange} symbolically
-  for $1 \le \ell \le 5$; (ii) the exact Betti formulas, closed-form rational
+  \item \textbf{Exact rational/symbolic script (\texttt{scripts/verify\_zero\_float.py}):}
+  Uses exact \texttt{fractions.Fraction} and SymPy symbolic arithmetic
+  throughout (and also passes a syntactic AST hygiene gate of $(0, 0, 0)$ float
+  literals, \texttt{float()} calls, and banned floating-point imports; exactness
+  rests on the exact data types rather than the AST check alone). Verifies:
+  (i) the Lagrange identity \eqref{eq:lagrange} symbolically for
+  $1 \le \ell \le 5$; (ii) the $P_5$ and $P_6$ Betti formulas, closed-form
   vertices, degeneracy of $v_1$ across $3$ bases, zero-mask posets ($3 \le k \le 15$
-  for $P_5$; $4 \le k \le 15$ for $P_6$), limits, and $3$ errata in \cite{Eng13};
-  and (iii) the $7$ combinatorial regimes of $P_7$ in Table~\ref{tab:p7} over
-  $k \in \{5,\ldots,35\} \cup \{50,100,1000,5000\}$.
+  and $4 \le k \le 15$), limits, and $3$ discrepancies against arXiv:1312.6981;
+  and (iii) the $P_7$ five-variable elimination identically in
+  $(k, a, b, u, x, y)$ plus the $7$ labeled zero-mask regimes and $6$ distinct
+  facet-size histograms in Table~\ref{tab:p7} over the sampled powers
+  $k \in \{5,\ldots,35\} \cup \{50, 100, 1000, 5000\}$ (testing all
+  $\binom{13}{8} = 1287$ eight-column subsets per $k$).
   \item \textbf{High-precision numerical cross-check (\texttt{scripts/hp\_check.py}):}
   Using \texttt{mpmath} at $50$ decimal digits, checks the $P_6$ vertex
   equations at $k \in \{4, 5, 10, 50, 200, 1000\}$ and the $k = 10^{12}$ limit
-  distance. This is a numerical cross-check only and does not prove exactness.
-  \item \textbf{Unit tests (\texttt{tests/test\_engstrom.py}):} Run under
+  distance. This is a numerical regression cross-check only and does not prove
+  exactness.
+  \item \textbf{Unit tests (\texttt{tests/test\_engstrom.py}):} Executed under
   \texttt{pytest -W error}.
 \end{itemize}
 
@@ -786,17 +918,35 @@ The file \texttt{lean/EngstromStability.lean} builds under Lean~4.36.0 with
 \texttt{warningAsError = true}, zero Mathlib dependencies, zero \texttt{sorry},
 zero custom axioms, zero \texttt{native\_decide}, and passes
 \texttt{lake env leanchecker --fresh EngstromStability}. Table~\ref{tab:lean}
-lists all $24$ audited declarations from \texttt{lean/AuditAxioms.lean}
-verbatim together with their exact kernel axiom footprint. Notice honestly
-what is \emph{not} formalized in Lean: Lemma~\ref{lem:support}
-(Rees-Koszul-Hilbert polynomiality), the full $\RR^m$ convexity and
-extreme-point theorem in Lemma~\ref{lem:faces} and Step~3 (only the scalar
-perturbation equality step is formalized), and the finite $P_7$ census.
+lists the declaration names and asserted kernel axiom footprints printed by
+\texttt{lean/AuditAxioms.lean} (full Lean source and theorem types are
+provided in the accompanying repository). Scope summary:
+\begin{itemize}
+  \item \emph{Polynomials and rational functions} (\texttt{evalPoly\_trimPoly}
+  through \texttt{zero\_set\_stabilizes}): formalize univariate polynomials in
+  $\ZZ[k]$ and pairs $(\mathrm{num}, \mathrm{den}) \in \ZZ[k]^2$ with nonzero
+  trimmed denominator, proving eventual constant sign and eventual constancy of
+  coordinate-hyperplane zero masks over finite lists of rational vectors.
+  \item \emph{Scalar perturbation and positivity forcing}
+  (\texttt{dotInt\_add\_right} through \texttt{codim\_forces\_zero\_weights}):
+  formalize integer dot-product linearity, the scalar objective-equality step
+  given the perturbation inequality, and the implication that a zero dot
+  product of nonnegative weights with positive coefficients forces all weights
+  to vanish. They do not formalize full $\RR^m$ linear-programming convexity.
+  \item \emph{Path examples} (\texttt{p6\_moments\_vanish} through
+  \texttt{p5\_u2\_satisfies\_all7}): verify the cleared-denominator polynomial
+  identities for all $k \in \ZZ$ (and positivity/distinctness for $k \ge 4$ in
+  $P_6$), plus the three arithmetic inequalities at $k = 4$ in
+  \texttt{p6\_engstrom\_errata\_k4} (not historical source transcription).
+\end{itemize}
+The Lean module does not formalize Lemma~\ref{lem:support}
+(Rees-Koszul-Hilbert polynomiality), full $\RR^m$ extreme-point theory, or the
+$P_7$ census.
 
 \begin{table}[ht]
 \centering
 \scriptsize
-\caption{Verbatim axiom audit of all $24$ declarations in \texttt{lean/EngstromStability.lean} under Lean~4.36.0 (pure \texttt{Init}, verified by \texttt{lean/AuditAxioms.lean}).}\label{tab:lean}
+\caption{Declaration names and verbatim kernel axiom output from \texttt{lean/AuditAxioms.lean} for all $24$ audited declarations in \texttt{lean/EngstromStability.lean} (Lean~4.36.0, pure \texttt{Init}).}\label{tab:lean}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Declaration & Axioms \\

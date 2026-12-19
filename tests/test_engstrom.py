@@ -32,7 +32,8 @@ def test_p6_symbolic_and_errata():
 
 
 def test_p7_transitions():
+    vzf.verify_p7_5var_symbolic()
     trans = vzf.verify_p7_transitions()
-    assert trans[0][:2] == (5, 37)
-    assert trans[-1][:2] == (31, 24)
+    assert trans[0][:3] == (5, 37, 11)
+    assert trans[-1][:3] == (31, 24, 9)
     assert len(trans) == 7

@@ -88,11 +88,13 @@ def main() -> None:
     p7_rows = parse_tabular_rows(tex, "tab:p7")
     p7_computed = vzf.verify_p7_transitions()
     assert len(p7_rows) == len(p7_computed), (len(p7_rows), len(p7_computed))
-    for row, (kv, nverts, ns, rk, nused) in zip(p7_rows, p7_computed):
+    for row, (kv, nverts, nfacets, fsizes) in zip(p7_rows, p7_computed):
         assert int(row[0]) == kv, (row, kv)
         assert int(row[1]) == nverts, (row, nverts)
-        assert row[2] == f"{nused}/{ns}", (row, nused, ns)
-        assert int(row[3]) == rk, (row, rk)
+        assert int(row[2]) == nfacets, (row, nfacets)
+        hist_str = row[3].strip().strip("$").replace(" ", "")
+        exp_str = "[" + ",".join(str(x) for x in fsizes) + "]"
+        assert hist_str == exp_str, (hist_str, exp_str)
 
     print(f"TEX_PARITY_OK lean_rows={len(tex_lean)} p7_rows={len(p7_rows)}")
 

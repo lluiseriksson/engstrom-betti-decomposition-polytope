@@ -301,7 +301,7 @@ def verify_p6_symbolic() -> dict:
     return {"v1": [str(x) for x in v1a], "v2": [str(x) for x in v2], "v3": [str(x) for x in v3]}
 
 
-def p7_signature(kv: int) -> tuple[frozenset[tuple[int, ...]], int, int, list[int]]:
+def p7_signature_and_facets(kv: int) -> tuple[frozenset[tuple[int, ...]], int, int, list[int], list[int]]:
     n = 7
     c_min = 3
     supp = {(0, 0): 1}
@@ -351,21 +351,94 @@ def p7_signature(kv: int) -> tuple[frozenset[tuple[int, ...]], int, int, list[in
                 w[ci] = sol[p]
             verts[tuple(w)] = tuple(i + 1 for i in range(len(seqs)) if w[i] == 0)
     used = sorted({i + 1 for w in verts for i in range(len(seqs)) if w[i] > 0})
-    return frozenset(verts.values()), len(seqs), rk, used
+    zsets = list(verts.values())
+    cand = {
+        frozenset(idx for idx, z in enumerate(zsets) if j in z)
+        for j in range(1, len(seqs) + 1)
+    }
+    cand = {s for s in cand if 0 < len(s) < len(zsets)}
+    facets = [s for s in cand if not any(s < t for t in cand)]
+    fsizes = sorted(len(s) for s in facets)
+    return frozenset(zsets), len(seqs), rk, used, fsizes
 
 
-def verify_p7_transitions() -> list[tuple[int, int, int, int, int]]:
+def verify_p7_5var_symbolic() -> None:
+    """Verify the 5-variable elimination of P_7 identically in (k, a, b, u, x, y)."""
+    k, a, b, u, x, y = sp.symbols("k a b u x y")
+
+    def pbin(expr: sp.Expr, m: int) -> sp.Expr:
+        out = sp.Integer(1)
+        for i in range(m):
+            out *= expr - i
+        return sp.expand(out / sp.factorial(m))
+
+    tau = sp.Integer(30) / ((k + 1) * (k + 2))
+    J = sp.Rational(5, 2) * k - sp.Rational(15, 2) + tau
+    E = 10 - 2 * tau
+    W = 10 * k - 15 + tau
+    L = 5 * k - sp.Rational(35, 2) + tau + a + sp.Rational(3, 2) * b
+    R = 2 * k + 5 + a + b
+    assert sp.simplify((L - R) - J - (k - 30 + b) / 2) == 0
+    z_scale = k * (k + 1) * (k + 2) / 3
+    q = {
+        (3, 3): a / 2,
+        (3, 2): b / 2,
+        (3, 1): (1 - a - b) / 2,
+        (4, 4): sp.Rational(3, 4) * (J - u),
+        (4, 3): (E + 3 * u - a - x) / 4,
+        (4, 2): (x + y - L) / 4,
+        (4, 1): (R - y) / 4,
+        (5, 5): 3 * (k - 3) * (k - 2) * (k - 1) * (3 * k + 8) / (40 * (k + 1) * (k + 2)),
+        (5, 4): sp.Rational(3, 10) * u,
+        (5, 3): sp.Rational(3, 20) * (x - u),
+        (5, 2): (W - x - 2 * y) / 10,
+        (5, 1): sp.Rational(3, 20) * y,
+        (6, 6): (k - 4) * (k - 3) * (k - 2) * (k - 1) * (2 * k + 5) / (240 * (k + 1) * (k + 2)),
+    }
+    z = {lh: sp.simplify(val * z_scale) for lh, val in q.items()}
+    seqs7 = [(l, h) for l in range(3, 7) for h in range(1, l + 1) if l < 6 or h == 6]
+    coords7 = [(0, 0)] + [(i, 2 * k + i - 1) for i in range(1, 7)] + [(i, 2 * k + i) for i in range(2, 6)]
+    C7: dict[tuple[tuple[int, sp.Expr], tuple[int, int]], sp.Expr] = {}
+    for l, h in seqs7:
+        offs = [0] + [o for o in range(l + 1) if o != h]
+        for i in range(1, l + 1):
+            s = offs[i]
+            den = 1
+            for o in range(1, l + 1):
+                if o != i:
+                    den *= abs(offs[o] - s)
+            C7[((i, 2 * k + s), (l, h))] = sp.Rational(sp.factorial(l), den)
+    for i, j in coords7[1:]:
+        s = j - 2 * k
+        d = s - (i - 1)
+        if d == 0:
+            rhs = sp.expand((2 * k + s) * pbin(7 + k - i - 1, 5) * comb(5, i - 1))
+        else:
+            rhs = sp.expand((2 * k + s) * k * pbin(7 + k - i - 2, 2) * comb(3, i - 2))
+        lhs = sum(C7.get(((i, j), lh), 0) * z[lh] for lh in seqs7)
+        assert sp.simplify(lhs - rhs) == 0, (i, j)
+    w_sum = sp.Integer(0)
+    for l, h in seqs7:
+        offs = [o for o in range(l + 1) if o != h]
+        Dlh = sp.Integer(1)
+        for o in offs:
+            Dlh *= 2 * k + o
+        w_sum += sp.factorial(l) * z[(l, h)] / Dlh
+    assert sp.simplify(w_sum - 1) == 0
+
+
+def verify_p7_transitions() -> list[tuple[int, int, int, list[int]]]:
     transitions = []
     prev = None
     for kv in list(range(5, 36)) + [50, 100, 1000, 5000]:
-        sig, ns, rk, used = p7_signature(kv)
-        assert len(used) == ns
+        sig, ns, rk, used, fsizes = p7_signature_and_facets(kv)
+        assert len(used) == ns and ns == 13 and rk == 8
         if prev is None or sig != prev:
-            transitions.append((kv, len(sig), ns, rk, len(used)))
+            transitions.append((kv, len(sig), len(fsizes), fsizes))
             prev = sig
-    # Assert exact transition points discovered: k = 5, 6, 8, 11, 29, 30, 31
-    assert [(t[0], t[1]) for t in transitions] == [
-        (5, 37), (6, 36), (8, 36), (11, 30), (29, 28), (30, 24), (31, 24)
+    assert [(t[0], t[1], t[2]) for t in transitions] == [
+        (5, 37, 11), (6, 36, 11), (8, 36, 11), (11, 30, 10),
+        (29, 28, 10), (30, 24, 9), (31, 24, 9),
     ], transitions
     return transitions
 
@@ -377,11 +450,13 @@ def main() -> None:
     verify_lagrange_identity()
     p5_info = verify_p5_symbolic()
     p6_info = verify_p6_symbolic()
+    verify_p7_5var_symbolic()
     p7_trans = verify_p7_transitions()
     print(f"AST_ZERO_FLOAT={ast_counts}")
     print("LAGRANGE_IDENTITY_OK=ell_1_to_5")
     print(f"P5_OK=True lim1={p5_info['lim1']} lim2={p5_info['lim2']}")
     print("P6_OK=True vertices=3 degenerate_v1_bases=3 errata_verified=3")
+    print("P7_5VAR_ELIMINATION_OK=True")
     print(f"P7_TRANSITIONS={p7_trans}")
     print("ALL_EXACT_CHECKS_PASSED")
 
