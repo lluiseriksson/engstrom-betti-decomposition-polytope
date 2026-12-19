@@ -44,6 +44,7 @@ Resolution of Engstrom's Conjecture}
 \date{December 19, 2026}
 
 \begin{document}
+\sloppy
 \maketitle
 
 \begin{abstract}
@@ -831,14 +832,13 @@ $R := 2k + 5 + a + b$, exact elimination yields the remaining coordinates:
   10 q_{52} &= W - x - 2y.
 \end{align*}
 (All $11$ Betti equations hold identically in $(k, a, b, u, x, y)$; verified
-symbolically in \texttt{scripts/verify\_zero\_float.py}.) Thus for every
-$k \ge 5$, $P_k$ is affinely isomorphic to the $5$-dimensional polytope
-\[
-  a, b \ge 0,\quad a + b \le 1,\quad
-  0 \le u \le J,\quad
+symbolically in \texttt{scripts/verify\_zero\_float.py}.) Thus for every $k \ge 5$, $P_k$ is affinely isomorphic to the
+$5$-dimensional polytope
+\begin{gather*}
+  a, b \ge 0,\quad a + b \le 1,\quad 0 \le u \le J,\\
   u \le x \le E + 3u - a,\quad
   \max(0, L - x) \le y \le \min\bigl(R,\, (W - x)/2\bigr).
-\]
+\end{gather*}
 Set $H := L - R = 3k - \frac{45}{2} + \tau + \frac{b}{2}$ and
 $U := W - 2R = 6k - 25 + \tau - 2a - 2b$. The exact linear identity
 \[
@@ -868,7 +868,7 @@ abstract vertex-facet incidence structure.
 
 \begin{table}[ht]
 \centering
-\footnotesize
+\scriptsize
 \caption{Labeled zero-mask regimes and facet-size histograms of the $5$-dimensional polytope $P_k$ for $I(P_7)$ computed by \texttt{scripts/verify\_zero\_float.py} over the sampled powers $k \in \{5,\ldots,35\} \cup \{50, 100, 1000, 5000\}$. Every tested power has $13/13$ active diagrams and $\rank A(k) = 8$.}\label{tab:p7}
 \begin{tabular}{@{}cccll@{}}
 \toprule
@@ -880,7 +880,7 @@ $k$ & $|\vertP(P_k)|$ & Facets & Sorted facet vertex counts & Regime / abstract 
 11 & 30 & 10 & $[9,9,9,15,15,15,18,20,20,20]$      & Mask 4 / Type 4 ($11 \le k \le 28$) \\
 29 & 28 & 10 & $[7,9,9,14,14,15,17,18,18,20]$      & Mask 5 / Type 5 ($k=29$) \\
 30 & 24 & 9  & $[9,9,12,12,15,15,16,16,16]$        & Mask 6 / Type 6 ($k=30$) \\
-31 & 24 & 9  & $[9,9,12,12,15,15,16,16,16]$        & Mask 7 / Type 6 ($k \in [31,35] \cup \{50,100,1000,5000\}$) \\
+31 & 24 & 9  & $[9,9,12,12,15,15,16,16,16]$        & Mask 7 / Type 6 ($31\text{ to }35$, $50,100,1000,5000$) \\
 \bottomrule
 \end{tabular}
 \end{table}
